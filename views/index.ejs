@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity Pro | <%= user.name %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+        }
+        .cyber-card {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.3), transparent);
+            z-index: -1;
+            animation: borderRotate 10s linear infinite;
+        }
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .neon-text {
+            color: #00f3ff;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+        .neon-border {
+            border-color: #00f3ff;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="cyber-card max-w-sm w-full rounded-2xl p-8 text-center">
+        <!-- Profile Image -->
+        <div class="relative inline-block mb-6">
+            <div class="w-32 h-32 rounded-full border-2 border-[#00f3ff] overflow-hidden neon-border mx-auto">
+                <img src="<%= user.profileImage %>" alt="<%= user.name %>" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -bottom-2 -right-2 bg-[#00f3ff] text-black px-2 py-1 rounded text-xs font-bold uppercase tracking-widest">
+                Verified
+            </div>
+        </div>
+
+        <!-- Identity Info -->
+        <h1 class="text-3xl font-bold mb-1 tracking-tight"><%= user.name %></h1>
+        <p class="neon-text text-sm mb-6 tracking-widest uppercase">@<%= user.username %></p>
+
+        <!-- Bio -->
+        <p class="text-gray-400 text-sm mb-8 leading-relaxed">
+            <%= user.bio %>
+        </p>
+
+        <!-- Metrics -->
+        <div class="grid grid-cols-1 gap-4 pt-6 border-t border-gray-800">
+            <div class="text-center">
+                <p class="text-gray-500 text-xs uppercase tracking-tighter mb-1">Network Reach</p>
+                <p class="text-2xl font-bold neon-text"><%= user.followers.toLocaleString() %></p>
+                <p class="text-gray-400 text-[10px] uppercase">Followers</p>
+            </div>
+        </div>
+
+        <!-- System Footer -->
+        <div class="mt-8 pt-4 text-[10px] text-gray-600 uppercase tracking-[0.3em] font-mono">
+            Identity Node v2.0 // Active State
+        </div>
+    </div>
+</body>
+</html>

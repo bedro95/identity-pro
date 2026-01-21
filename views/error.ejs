@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Offline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #000; font-family: 'Space Grotesk', sans-serif; color: #fff; }
+        .error-card {
+            background: rgba(20, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid #ff0000;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.1);
+        }
+        .glitch { animation: glitch 1s linear infinite; }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="error-card max-w-sm w-full rounded-2xl p-8 text-center">
+        <div class="mb-6">
+            <svg class="w-20 h-20 text-red-500 mx-auto glitch" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+        </div>
+        <h1 class="text-3xl font-bold mb-4 text-red-500 tracking-tighter uppercase">System Offline</h1>
+        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+            CRITICAL ERROR: Unable to synchronize with the X-Protocol node. Please verify credentials and try again.
+        </p>
+        <button onclick="location.reload()" class="w-full bg-red-900/30 border border-red-500 text-red-500 py-3 rounded-lg text-sm font-bold uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all">
+            Retry Connection
+        </button>
+    </div>
+</body>
+</html>
